@@ -225,7 +225,10 @@ export const CAMERA = {
     [0, 3.3, MZ + 11],
   ] as Vec3[],
   lookStart: [2.5, 6.4, -22] as Vec3,
-  lookStartPortrait: [1.2, 6.4, -22] as Vec3,
+  lookStartPortrait: [1.6, 6.4, -22] as Vec3,
+  /** Portrait only: the idle camera stands this far to the side, so the statue no longer covers the
+   *  door; the offset fades out over the walk, which ends on the same path as on desktop. */
+  idleShiftPortrait: [-1.8, 0, 0] as Vec3,
   lookDoor: [0, DOOR.y, DZ] as Vec3,
   /** After the doors open, the camera walks through the doorway to this point inside the lit passage. */
   enterTo: [0, 4.3, MZ - 4] as Vec3,

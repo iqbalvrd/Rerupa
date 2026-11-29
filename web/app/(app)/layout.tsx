@@ -1,26 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Marcellus } from "next/font/google";
+import { display, sans } from "@/lib/fonts";
 import { Providers } from "./providers";
-import "./globals.css";
-
-// Museum typography (OFL, Google Fonts). Headings: Marcellus, a carved
-// inscription capital like a museum wall plaque. Text: Alegreya Sans, a
-// humanist sans with calligraphic roots that stays readable in small UI copy.
-// next/font self-hosts them and generates metric-matched fallbacks.
-const sans = Alegreya_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const display = Marcellus({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: {

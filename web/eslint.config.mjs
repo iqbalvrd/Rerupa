@@ -19,6 +19,8 @@ const eslintConfig = [
       ".next-test/**",
       "out/**",
       "build/**",
+      // the taste-skill kit, copied as plain files (never edited; see app/(site)/layout.tsx)
+      "public/assets/taste/**",
       "next-env.d.ts",
     ],
   },

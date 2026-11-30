@@ -30,6 +30,7 @@ export function CameraRig({ whiteRef, onArrive }: { whiteRef: RefObject<HTMLDivE
       stop: new THREE.Vector3(),
       enter: new THREE.Vector3(...CAMERA.enterTo),
       inside: new THREE.Vector3(...CAMERA.lookInside),
+      shift: new THREE.Vector3(...CAMERA.idleShiftPortrait),
     }),
     [],
   );
@@ -58,6 +59,7 @@ export function CameraRig({ whiteRef, onArrive }: { whiteRef: RefObject<HTMLDivE
     const walk = progress(TRAVEL.walk, p);
     const walkIn = easeInOutCubic(progress(TRAVEL.walkIn, p));
     getCameraCurve().getPointAt(easeInOutCubic(walk), tmp.stop);
+    if (aspect < CAMERA.portraitAspect) tmp.stop.addScaledVector(tmp.shift, 1 - easeInOutCubic(walk));
     camera.position.copy(tmp.stop).lerp(tmp.enter, walkIn);
     tmp.look.copy(tmp.start).lerp(tmp.door, smooth(TRAVEL.look[0], TRAVEL.look[1], p)).lerp(tmp.inside, walkIn);
     camera.lookAt(tmp.look);

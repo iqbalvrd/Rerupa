@@ -46,3 +46,6 @@ next-env.d.ts
 /public/_dev/
 /.next-check/
 /.next-test/
+
+# taste-skill gate and deal history (local only)
+/.taste-skill/
